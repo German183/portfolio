@@ -103,9 +103,15 @@ El repo es **público**. Todo lo que se commitee lo ve cualquiera.
 
 ## Metodología (dai)
 
-Se va a usar [dai](https://github.com/dforce2055/dai) (herramienta pública, GPL-3.0) para trazar historias de usuario, TDD y PR. **Todavía no está instalada.** Cuando se instale con `dai init`, el bloque de dai se agrega solo a este archivo entre las marcas `dai:start` y `dai:end`: no editarlo a mano.
+Este repo usa [dai](https://github.com/dforce2055/dai) (herramienta pública, GPL-3.0) para trazar historias de usuario, TDD y PR. Está instalado con `dai init` (asistente: Claude, tracker: Markdown, con OpenSpec). El bloque de dai de más abajo, entre las marcas `dai:start` y `dai:end`, lo gestiona la herramienta: no editarlo a mano.
 
-Principios que valen desde ya:
+- **Historias de usuario:** archivos Markdown en `.dai/us/<ID>.md`, con criterios bajo `## Criterios de aceptación`.
+- **Ramas:** `feature/` y `fix/` exigen el link a una US (`dai link-us <ID>`); `chore/`, `docs/`, `ci/`, `build/`, `test/`, `refactor/` y `style/` no. Las PR de `feature/` y `fix/` van contra `develop`, y `release/` o `hotfix/` contra `main`.
+- **Configuración:** `.env.dai` (no se versiona) define `DAI_PM=md`, `DAI_BRANCH_DEV=develop` y `DAI_BRANCH_PROD=main`.
+- **CI:** el gate `dai check --ci` corre en cada PR (`.github/workflows/dai-gate.yml`).
+- **Autoría:** dai no agrega coautores. La regla de no atribuir autoría a la IA de este archivo sigue valiendo para todo lo que genere.
+
+Principios:
 
 - La IA asiste; la persona decide y firma.
 - No hay implementación sin una historia con criterios testeables.
@@ -116,3 +122,48 @@ Principios que valen desde ya:
 ## Mantener este archivo
 
 Un CLAUDE.md desactualizado es un defecto. Si cambia el stack, el flujo, los comandos o una regla, se actualiza en la misma PR.
+
+<!-- dai:start -->
+# Constitución del proyecto (dai)
+
+Este repo sigue la metodología **dai**. Estas reglas gobiernan todo el trabajo.
+
+## Valores
+
+1. El QUÉ y el CÓMO son cosas distintas, con dueños distintos.
+2. La IA asiste; la persona decide y firma.
+3. Nada existe si no se puede testear ni trazar.
+4. La ceremonia se agrega cuando duele, no antes.
+
+## Reglas
+
+- **No vibe coding:** toda implementación arranca de una US con criterios testeables.
+- **El diseño se aprueba antes de implementar:** cuando termines la propuesta (proposal / design / tasks), **para y pide aprobación explícita**. No sigas de largo porque "ya está claro": el CÓMO lo firma la persona, y una implementación que empieza antes de esa firma no tiene contra qué revisarse. Si no tienes una herramienta para preguntar, pregunta en texto plano y espera la respuesta.
+- **TDD:** test primero, por la interfaz pública; sobrevive a un refactor.
+- **El link se autora una vez** (`implements.yaml`); la cobertura se **deriva** (nunca a mano).
+- **Verifica el comportamiento, no solo que compile:** que pase el chequeo estático o el build no prueba que funcione; ejercita el flujo real antes de darlo por hecho.
+- **La IA confirma antes de construir:** el asistente declara que entendió esta constitución y la va a obedecer antes de generar código.
+- **Secretos:** en `.env.dai` (NO versionado; el `.env` del equipo no se toca). git por **SSH**, APIs por **token scopeado**.
+- **No bajes la seguridad para avanzar:** si una llamada falla por el certificado, declara la CA (`NODE_EXTRA_CA_CERTS`). **Nunca** `NODE_TLS_REJECT_UNAUTHORIZED=0`, `verify=False`, `-k` ni equivalentes: apagan la verificación de toda la conexión, y por ahí viajan los tokens.
+- **La PR la escribe quien la crea:** `dai pr` precarga la US, el estado del check, los commits y los links, pero **la Descripción la escribes tú**: `dai pr --description "qué resuelve y por qué"` (o `--description-file <archivo.md>` para markdown multilínea, y `--changes` si los commits no cuentan bien la historia). dai **no inventa** el propósito de un cambio: si la Descripción o los Cambios realizados quedarían con el molde del template, no publica la PR. Una PR sin descripción no se puede revisar.
+- **Si el CLI no llega, para y dilo:** cuando `dai` no cubre un caso, repórtalo — no improvises una llamada a la API por fuera. El atajo publica igual, pero rompe el link QUÉ↔CÓMO en silencio y nadie se entera hasta que la trazabilidad ya está mal.
+- **Docs vivas:** una constitución o arquitectura desactualizada es un defecto, no documentación.
+- Separa el QUÉ (funcional) del CÓMO (técnico); no mezcles.
+
+## Buenas prácticas (agnósticas)
+
+- **Confía en el borde, no en el input:** valida y autoriza en el límite de confianza; no aceptes identidad, permisos ni datos externos sin verificar.
+- **"No existe" > "no autorizado":** si un recurso no pertenece a quien pregunta, responde "no encontrado" en vez de revelar que existe.
+- **Aísla la E/S externa:** toda llamada a un servicio externo vive detrás de un borde dedicado; la capa de presentación no llama afuera directo.
+- **Estático en rojo = no está hecho:** los errores de tipos/lint son bloqueantes, no deuda diferible.
+- **Lo que cambia junto, vive junto:** coloca junto la lógica, la interfaz y los tests de una misma unidad.
+
+## Herramientas
+
+- **Skills (el QUÉ):** `doc-to-backlog` (un doc → backlog) · `grill-intent` (Gate 0) · `grill-epic` (épicas) · `grill-user-story` (la US)
+- **Skills (el CÓMO):** `link-us`, `tdd`, `dai-review`
+- **CLI:** `dai link-us <ID>` · `dai check` · `dai stamp` · `dai pr --description "…"` · `dai ls`
+- **Formatos:** `.dai/templates/` · **Governance:** `.dai/governance/`
+
+Detalle completo de la metodología: https://github.com/dforce2055/dai
+<!-- dai:end -->

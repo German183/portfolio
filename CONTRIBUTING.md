@@ -6,7 +6,9 @@
 |---|---|
 | `main` | Lo que está publicado. Solo recibe merges desde `develop`. |
 | `develop` | Integración: acá se junta todo lo que se va desarrollando. |
-| `feature/<nombre>` | Una funcionalidad o cambio. Sale de `develop` y vuelve a `develop`. |
+| `feature/<nombre>` | Una funcionalidad. Sale de `develop` y vuelve a `develop`. Requiere una historia de usuario (`dai link-us <ID>`). |
+| `fix/<nombre>` | Corrección de un bug. Mismo recorrido y mismo requisito que `feature/`. |
+| `chore/`, `docs/`, `ci/`, `build/`, `test/`, `refactor/`, `style/` | Trabajo sin historia de usuario. Mismo recorrido. |
 
 ## Ciclo de cada cambio
 
