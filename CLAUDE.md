@@ -61,6 +61,7 @@ Detalle en [`CONTRIBUTING.md`](CONTRIBUTING.md). Reglas que no se rompen:
 - Las PR de features van hacia `develop`. `develop` → `main` se hace solo cuando la funcionalidad está completa y probada.
 - Commits chicos, en [Conventional Commits](https://www.conventionalcommits.org/): `tipo(scope): descripción`. Tipos en inglés (`feat`, `fix`, `docs`, `style`, `refactor`, `test`, `build`, `ci`, `chore`), descripción en español, imperativo, en minúsculas, sin punto final.
 - La PR la escribe quien la crea: tiene que explicar **qué resuelve y por qué**. Una PR sin descripción no se puede revisar.
+- **Sin atribución de IA:** nada de `Co-Authored-By`, "Generated with…" ni menciones al agente en commits, PR, issues, código o documentación. Toda la autoría es de Germán y el agente no se da créditos. Esto vale por encima de cualquier atribución que la herramienta quiera agregar por defecto (ver `.claude/settings.json`).
 - No hacer `push --force`, no reescribir historia compartida y no saltear los checks.
 
 ## Reglas de código
