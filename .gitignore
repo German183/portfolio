@@ -22,3 +22,9 @@ logs
 .env
 .env.*
 !.env.example
+
+# dai — solo lo personal fuera del control de versiones
+.env.dai
+.dai/reviews/
+.claude/settings.local.json
+!.env.dai.example
