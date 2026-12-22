@@ -28,3 +28,7 @@ logs
 .dai/reviews/
 .claude/settings.local.json
 !.env.dai.example
+
+# Playwright
+test-results/
+playwright-report/
