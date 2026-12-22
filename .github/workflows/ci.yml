@@ -33,3 +33,7 @@ jobs:
       # Si el sitio no compila, la PR no debería mergearse.
       - name: Generar el sitio estático
         run: npm run generate
+
+      # Prueba el sitio generado en un navegador real, en celular y escritorio.
+      - name: Tests
+        run: npm test
