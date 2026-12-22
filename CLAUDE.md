@@ -29,8 +29,9 @@ Portfolio personal de un desarrollador full stack, hecho para mostrar proyectos 
 | Salida | Sitio estático con `nuxt generate` |
 | Hosting | Netlify (publica `main`; vistas previas por PR) |
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
+| Tests | Playwright (`tests/e2e/`), en celular (360×640) y escritorio, con Microsoft Edge |
 
-Lint, typecheck y tests **todavía no están configurados**. Cuando se agreguen, pasan a ser obligatorios y se suman al CI y a este archivo.
+Lint y typecheck **todavía no están configurados**. Cuando se agreguen, pasan a ser obligatorios y se suman al CI y a este archivo.
 
 ## Comandos
 
@@ -38,6 +39,7 @@ Lint, typecheck y tests **todavía no están configurados**. Cuando se agreguen,
 npm run dev        # desarrollo en http://localhost:3000
 npm run generate   # genera el sitio estático (es lo que corre el CI y Netlify)
 npm run preview    # sirve lo generado
+npm test           # tests en un navegador real (levanta el servidor solo)
 ```
 
 ## Estructura
@@ -47,6 +49,7 @@ app/                 código de la aplicación (Nuxt 4 usa app/ como raíz)
   app.vue
   assets/css/main.css   entrada de Tailwind
 public/              archivos estáticos
+tests/e2e/           tests de Playwright
 nuxt.config.ts
 CONTRIBUTING.md      orden de trabajo y ramas
 ```
@@ -64,6 +67,18 @@ Detalle en [`CONTRIBUTING.md`](CONTRIBUTING.md). Reglas que no se rompen:
 - **Sin atribución de IA:** nada de `Co-Authored-By`, "Generated with…" ni menciones al agente en commits, PR, issues, código o documentación. Toda la autoría es de Germán y el agente no se da créditos. Esto vale por encima de cualquier atribución que la herramienta quiera agregar por defecto (ver `.claude/settings.json`).
 - No hacer `push --force`, no reescribir historia compartida y no saltear los checks.
 
+## TDD y smoke test (siempre)
+
+Toda funcionalidad o corrección sigue este orden, sin excepciones:
+
+1. **Test primero.** Se escribe un test por criterio de aceptación, sobre lo que ve y hace la persona, no sobre detalles internos.
+2. **Verlo fallar** por el motivo esperado. Un test que nunca falló no prueba nada.
+3. **Código mínimo** para que pase.
+4. **Refactor** con los tests en verde.
+5. **Smoke test a mano** al final: abrir el sitio y recorrer el flujo real, en ancho de celular y de escritorio, y con el teclado. Los tests en verde no lo reemplazan.
+
+No se propone probar solo a mano ni dejar los tests para después. Los cambios sin comportamiento (documentación, configuración) no necesitan test nuevo, pero los existentes tienen que pasar.
+
 ## Reglas de código
 
 - **KISS y YAGNI:** la solución más simple que funcione. Nada de abstracciones "por si acaso".
@@ -77,7 +92,7 @@ Detalle en [`CONTRIBUTING.md`](CONTRIBUTING.md). Reglas que no se rompen:
 
 ## Verificar antes de dar algo por hecho
 
-- `npm run generate` tiene que terminar sin errores. Es el mismo chequeo que corre el CI.
+- `npm test` y `npm run generate` tienen que terminar sin errores. Son los mismos chequeos que corre el CI.
 - Que compile **no** prueba que funcione: abrir la página y ejercitar el flujo real, también en ancho de celular.
 - Errores de tipos o de lint en rojo = no está hecho.
 - Revisar la consola del navegador: sin errores ni warnings nuevos.
@@ -88,16 +103,16 @@ El repo es **público**. Todo lo que se commitee lo ve cualquiera.
 
 - Nunca commitear `.env`, tokens, claves ni credenciales. Los secretos van en variables de entorno de Netlify o de GitHub.
 - Nunca desactivar verificaciones de seguridad para avanzar (por ejemplo `NODE_TLS_REJECT_UNAUTHORIZED=0`).
-- **Nada del trabajo:** ni código, ni capturas, ni datos, ni el nombre del producto de Shinko-IT sin autorización explícita de Germán. Se puede describir como "plataforma SaaS de compras multiempresa".
+- **Nada del trabajo:** ni código, ni capturas, ni datos, ni el nombre del producto de Shinko-IT sin autorización explícita de Germán. Solo se puede decir "aplicación web de gestión para empresas", sin rubro ni funciones.
 - El CV que se publique no lleva teléfono ni dirección.
 
 ## Contenido del sitio
 
 - **No inventar logros ni tecnologías.** Solo se escribe lo que Germán confirma y puede defender en una entrevista.
 - Origen de cada tecnología, para no mezclarlas:
-  - **Trabajo (Shinko-IT):** Vue 3, Nuxt 4, Tailwind, Pinia, Directus.
-  - **Carrera (UTN, TUP):** Java, C, Bootstrap, Angular.
-  - **Cursos:** Spring Boot y Python (Código Facilito), React (ITBA).
+  - **Trabajo (Shinko-IT):** Vue 3, Nuxt 4, Tailwind, Pinia, Directus, JavaScript, TypeScript.
+  - **Carrera (UTN, TUP):** Java, C, Bootstrap, Angular, HTML, CSS.
+  - **Cursos:** Spring Boot y Python (Código Facilito), stack MERN: MongoDB, Express, React y Node.js (ITBA).
 - Sin barras de porcentaje de habilidades, sin muros de logos y sin textos genéricos ("apasionado por la tecnología").
 - Cada proyecto se presenta con: problema, decisiones, qué se mejoraría, demo y repo.
 
